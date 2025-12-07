@@ -42,7 +42,7 @@ nav {
 
 .logo-img {
   margin-top: 10pxx;
-  height: 50px;   /* adjust as needed */
+  height: 50px; /* adjust as needed */
   width: auto;
   display: block;
 }
@@ -229,7 +229,6 @@ section {
   border-radius: 20px; /* Matches container rounding */
 }
 
-
 /* Services Section */
 .services {
   background: linear-gradient(180deg, #ffffff 0%, #f8f6fe 100%);
@@ -380,8 +379,7 @@ section {
 }
 
 /* Appointment Section */
-.appointment { 
-    margin: 0px 20px;
+.appointment {
   background: linear-gradient(135deg, #4f2780 0%, #cc6ce7 100%);
   color: #ffffff;
   text-align: center;
@@ -427,17 +425,17 @@ section {
   transform: scale(1.05);
 }
 .testimonial-author {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-weight: bold;
-    color: #4f2780;
-    margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: bold;
+  color: #4f2780;
+  margin-top: 10px;
 }
 
 .testimonial-author i {
-    font-size: 1.3rem;
-    color: #cc6ce7;
+  font-size: 1.3rem;
+  color: #cc6ce7;
 }
 
 /* Contact Section */
@@ -552,25 +550,25 @@ footer {
 }
 
 .social-links a:hover {
-  color: white;  
+  color: white;
   background: #cc6ce7;
 }
 
 .footer-bottom {
-    color: #B1A1EC;
+  color: #b1a1ec;
   text-align: center;
   padding-top: 2rem;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
-.footer-bottom a{
-    font-weight: bold;
-    color: #B1A1EC;
-    text-decoration: none;
+.footer-bottom a {
+  font-weight: bold;
+  color: #b1a1ec;
+  text-decoration: none;
 }
-.footer-bottom a:hover{
-    font-weight: bold;
-    color: #ebe9f3;
-    text-decoration: none;
+.footer-bottom a:hover {
+  font-weight: bold;
+  color: #ebe9f3;
+  text-decoration: none;
 }
 .footer-contact li {
   display: flex;
