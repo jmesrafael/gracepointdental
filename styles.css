@@ -98,19 +98,6 @@ section.hero,
   z-index: 1;
 }
 
-/* Decorative circle */
-.hero::after {
-  content: "";
-  position: absolute;
-  top: -20%;
-  right: -10%;
-  width: 450px;
-  height: 450px;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 50%;
-  z-index: 1;
-}
-
 /* Content wrapper */
 .hero-content {
   max-width: 800px;
@@ -328,7 +315,7 @@ section {
 
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(2, 2fr);
   gap: 1.5rem;
 }
 
@@ -347,7 +334,9 @@ section {
 }
 
 /* Testimonials */
+
 .testimonials {
+  border-radius: 20px;
   background: linear-gradient(180deg, #f8f6fe 0%, #ffffff 100%);
 }
 
@@ -391,7 +380,8 @@ section {
 }
 
 /* Appointment Section */
-.appointment {
+.appointment { 
+    margin: 0px 20px;
   background: linear-gradient(135deg, #4f2780 0%, #cc6ce7 100%);
   color: #ffffff;
   text-align: center;
@@ -567,9 +557,20 @@ footer {
 }
 
 .footer-bottom {
+    color: #B1A1EC;
   text-align: center;
   padding-top: 2rem;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.footer-bottom a{
+    font-weight: bold;
+    color: #B1A1EC;
+    text-decoration: none;
+}
+.footer-bottom a:hover{
+    font-weight: bold;
+    color: #ebe9f3;
+    text-decoration: none;
 }
 .footer-contact li {
   display: flex;
