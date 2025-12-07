@@ -5,619 +5,35 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GracePoint Dental Clinic - Premium Dental Care</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            color: #333;
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-        
-        /* Navigation */
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background: rgba(255, 255, 255, 0.98);
-            box-shadow: 0 2px 20px rgba(79, 39, 128, 0.1);
-            z-index: 1000;
-            padding: 1rem 0;
-        }
-        
-        .nav-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
-        .logo {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: #4F2780;
-        }
-        
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            list-style: none;
-        }
-        
-        .nav-links a {
-            text-decoration: none;
-            color: #4F2780;
-            font-weight: 500;
-            transition: color 0.3s;
-        }
-        
-        .nav-links a:hover {
-            color: #CC6CE7;
-        }
-        
-        /* Hero Section */
-        .hero {
-            margin-top: 100px;
-            background: linear-gradient(135deg, #B1A1EC 0%, #CC6CE7 100%);
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            right: -10%;
-            width: 500px;
-            height: 500px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-        }
-        
-        .hero::after {
-            content: '';
-            position: absolute;
-            bottom: -30%;
-            left: -5%;
-            width: 400px;
-            height: 400px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-        }
-        
-        .hero-content {
-            max-width: 800px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 1;
-        }
-        
-        .hero h1 {
-            font-size: 3.5rem;
-            color: #FFFFFF;
-            margin-bottom: 1rem;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-        }
-        
-        .hero p {
-            font-size: 1.3rem;
-            color: #FFFFFF;
-            margin-bottom: 2rem;
-            text-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
-        }
-        
-        .cta-button {
-            display: inline-block;
-            background: #FFFFFF;
-            color: #4F2780;
-            padding: 1rem 3rem;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 1.1rem;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-        
-        .cta-button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
-        }
-        
-        /* Section Styles */
-        section {
-            padding: 5rem 2rem;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        
-        .section-title {
-            text-align: center;
-            font-size: 2.5rem;
-            color: #4F2780;
-            margin-bottom: 3rem;
-            position: relative;
-        }
-        
-        .section-title::after {
-            content: '';
-            display: block;
-            width: 80px;
-            height: 4px;
-            background: linear-gradient(to right, #B1A1EC, #CC6CE7);
-            margin: 1rem auto;
-            border-radius: 2px;
-        }
-        
-        /* About Section */
-        .about-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-            align-items: center;
-        }
-        
-        .about-text {
-            background: #FFFFFF;
-            padding: 2rem;
-            border-radius: 20px;
-            box-shadow: 0 5px 30px rgba(177, 161, 236, 0.2);
-        }
-        
-        .about-text h3 {
-            color: #4F2780;
-            margin-bottom: 1rem;
-            font-size: 1.8rem;
-        }
-        
-        .about-text p {
-            color: #666;
-            margin-bottom: 1rem;
-            line-height: 1.8;
-        }
-        
-        .about-icons {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 1.5rem;
-            margin-top: 2rem;
-        }
-        
-        .icon-box {
-            text-align: center;
-            padding: 1.5rem;
-            background: linear-gradient(135deg, #B1A1EC 0%, #CC6CE7 100%);
-            border-radius: 15px;
-            color: #FFFFFF;
-        }
-        
-        .icon-box i {
-            font-size: 2rem;
-            margin-bottom: 0.5rem;
-        }
-        
-        .about-image {
-            background: linear-gradient(135deg, #B1A1EC 0%, #CC6CE7 100%);
-            border-radius: 20px;
-            height: 400px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #FFFFFF;
-            font-size: 3rem;
-        }
-        
-        /* Services Section */
-        .services {
-            background: linear-gradient(180deg, #FFFFFF 0%, #F8F6FE 100%);
-        }
-        
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-        }
-        
-        .service-card {
-            background: #FFFFFF;
-            padding: 2rem;
-            border-radius: 20px;
-            text-align: center;
-            box-shadow: 0 5px 30px rgba(177, 161, 236, 0.15);
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-        
-        .service-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 10px 40px rgba(204, 108, 231, 0.3);
-        }
-        
-        .service-icon {
-            width: 80px;
-            height: 80px;
-            background: linear-gradient(135deg, #B1A1EC 0%, #CC6CE7 100%);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 1.5rem;
-            color: #FFFFFF;
-            font-size: 2rem;
-        }
-        
-        .service-card h3 {
-            color: #4F2780;
-            margin-bottom: 1rem;
-        }
-        
-        .service-card p {
-            color: #666;
-            line-height: 1.6;
-        }
-        
-        /* Why Choose Us */
-        .highlights-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-        }
-        
-        .highlight-box {
-            background: linear-gradient(135deg, #F8F6FE 0%, #FFFFFF 100%);
-            padding: 2rem;
-            border-radius: 20px;
-            border-left: 5px solid #CC6CE7;
-            box-shadow: 0 5px 20px rgba(177, 161, 236, 0.1);
-        }
-        
-        .highlight-box i {
-            font-size: 2.5rem;
-            color: #CC6CE7;
-            margin-bottom: 1rem;
-        }
-        
-        .highlight-box h3 {
-            color: #4F2780;
-            margin-bottom: 0.5rem;
-        }
-        
-        .highlight-box p {
-            color: #666;
-        }
-        
-        /* Gallery */
-        .gallery {
-            background: #FFFFFF;
-        }
-        
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.5rem;
-        }
-        
-        .gallery-item {
-            background: linear-gradient(135deg, #B1A1EC 0%, #CC6CE7 100%);
-            border-radius: 20px;
-            height: 250px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #FFFFFF;
-            font-size: 2rem;
-            box-shadow: 0 5px 20px rgba(177, 161, 236, 0.3);
-        }
-        
-        /* Team Section */
-        .team-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 3rem;
-        }
-        
-        .team-card {
-            background: #FFFFFF;
-            border-radius: 20px;
-            padding: 2rem;
-            text-align: center;
-            box-shadow: 0 5px 30px rgba(177, 161, 236, 0.15);
-        }
-        
-        .team-photo {
-            width: 150px;
-            height: 150px;
-            background: linear-gradient(135deg, #B1A1EC 0%, #CC6CE7 100%);
-            border-radius: 50%;
-            margin: 0 auto 1.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #FFFFFF;
-            font-size: 3rem;
-        }
-        
-        .team-card h3 {
-            color: #4F2780;
-            margin-bottom: 0.5rem;
-        }
-        
-        .team-card .role {
-            color: #CC6CE7;
-            font-weight: bold;
-            margin-bottom: 1rem;
-        }
-        
-        .team-card p {
-            color: #666;
-            line-height: 1.6;
-        }
-        
-        /* Testimonials */
-        .testimonials {
-            background: linear-gradient(180deg, #F8F6FE 0%, #FFFFFF 100%);
-        }
-        
-        .testimonials-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-        
-        .testimonial-card {
-            background: #FFFFFF;
-            padding: 2rem;
-            border-radius: 20px;
-            box-shadow: 0 5px 30px rgba(177, 161, 236, 0.15);
-            position: relative;
-        }
-        
-        .testimonial-card::before {
-            content: '"';
-            position: absolute;
-            top: -10px;
-            left: 20px;
-            font-size: 5rem;
-            color: #B1A1EC;
-            opacity: 0.3;
-        }
-        
-        .stars {
-            color: #CC6CE7;
-            margin-bottom: 1rem;
-        }
-        
-        .testimonial-card p {
-            color: #666;
-            margin-bottom: 1rem;
-            font-style: italic;
-        }
-        
-        .testimonial-author {
-            color: #4F2780;
-            font-weight: bold;
-        }
-        
-        /* Appointment Section */
-        .appointment {
-            background: linear-gradient(135deg, #4F2780 0%, #CC6CE7 100%);
-            color: #FFFFFF;
-            text-align: center;
-            border-radius: 30px;
-        }
-        
-        .appointment h2 {
-            color: #FFFFFF;
-        }
-        
-        .appointment-content {
-            max-width: 600px;
-            margin: 0 auto;
-        }
-        
-        .appointment form {
-            display: grid;
-            gap: 1rem;
-            margin-top: 2rem;
-        }
-        
-        .appointment input,
-        .appointment textarea {
-            padding: 1rem;
-            border: none;
-            border-radius: 10px;
-            font-size: 1rem;
-        }
-        
-        .appointment button {
-            background: #FFFFFF;
-            color: #4F2780;
-            padding: 1rem 2rem;
-            border: none;
-            border-radius: 50px;
-            font-size: 1.1rem;
-            font-weight: bold;
-            cursor: pointer;
-            transition: transform 0.3s;
-        }
-        
-        .appointment button:hover {
-            transform: scale(1.05);
-        }
-        
-        /* Contact Section */
-        .contact-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-        }
-        
-        .contact-info {
-            background: #FFFFFF;
-            padding: 2rem;
-            border-radius: 20px;
-            box-shadow: 0 5px 30px rgba(177, 161, 236, 0.15);
-        }
-        
-        .contact-item {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            margin-bottom: 1.5rem;
-        }
-        
-        .contact-item i {
-            width: 50px;
-            height: 50px;
-            background: linear-gradient(135deg, #B1A1EC 0%, #CC6CE7 100%);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #FFFFFF;
-            font-size: 1.2rem;
-        }
-        
-        .contact-item div h4 {
-            color: #4F2780;
-            margin-bottom: 0.3rem;
-        }
-        
-        .contact-item div p {
-            color: #666;
-        }
-        
-        .map-container {
-            border-radius: 20px;
-            overflow: hidden;
-            box-shadow: 0 5px 30px rgba(177, 161, 236, 0.2);
-            height: 400px;
-        }
-        
-        .map-container iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
-        
-        /* Footer */
-        footer {
-            background: #4F2780;
-            color: #FFFFFF;
-            padding: 3rem 2rem 1rem;
-        }
-        
-        .footer-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin-bottom: 2rem;
-        }
-        
-        .footer-section h3 {
-            margin-bottom: 1rem;
-            color: #B1A1EC;
-        }
-        
-        .footer-section ul {
-            list-style: none;
-        }
-        
-        .footer-section ul li {
-            margin-bottom: 0.5rem;
-        }
-        
-        .footer-section a {
-            color: #FFFFFF;
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-        
-        .footer-section a:hover {
-            color: #CC6CE7;
-        }
-        
-        .social-links {
-            display: flex;
-            gap: 1rem;
-            margin-top: 1rem;
-        }
-        
-        .social-links a {
-            width: 40px;
-            height: 40px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: background 0.3s;
-        }
-        
-        .social-links a:hover {
-            background: #CC6CE7;
-        }
-        
-        .footer-bottom {
-            text-align: center;
-            padding-top: 2rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-            }
-            
-            .hero h1 {
-                font-size: 2rem;
-            }
-            
-            .about-content,
-            .contact-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .services-grid,
-            .highlights-grid,
-            .gallery-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <!-- Navigation -->
     <nav>
         <div class="nav-container">
-            <div class="logo"><i class="fas fa-tooth"></i> GracePoint Dental Clinic</div>
+            <div class="logo">
+    <img src="image/logo.png" alt="GracePoint Dental Logo" class="logo-img">
+    GracePoint Dental Clinic
+</div>
+
             <ul class="nav-links">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#services">Services</a></li>
-                <li><a href="#team">Team</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <section class="hero" id="home">
-        <div class="hero-content">
-            <h1>Welcome to GracePoint Dental Clinic!</h1>
-            <p>We provide exceptional dental care in a warm and stress-free environment. Experience comfort, care, and premium treatment for a healthier, brighter smile!</p>
-            <a href="#appointment" class="cta-button">Book Your Appointment Today</a>
-        </div>
-    </section>
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>Welcome to GracePoint Dental Clinic!</h1>
+        <p>We provide exceptional dental care in a warm and stress-free environment. Experience comfort, care, and premium treatment for a healthier, brighter smile!</p>
+        <a href="#appointment" class="cta-button">Book Your Appointment Today</a>
+    </div>
+</section>
+
 
     <!-- About Section -->
     <section id="about">
@@ -626,7 +42,7 @@
             <div class="about-text">
                 <h3>Your Trusted Dental Care Partner</h3>
                 <p>GracePoint Dental Clinic offers top-quality dental care in a comfortable, welcoming environment. Our team is committed to helping you achieve a bright, healthy smile with real care and real results!</p>
-                <p>We're here to keep your smile healthy, strong, and beautiful — from routine check-ups to advanced treatments. Thank you for choosing GracePoint Dental Clinic – we can't wait to care for your smile! 🦷✨</p>
+                <p>We're here to keep your smile healthy, strong, and beautiful — from routine check-ups to advanced treatments. Thank you for choosing GracePoint Dental Clinic – we can't wait to care for your smile!</p>
                 <div class="about-icons">
                     <div class="icon-box">
                         <i class="fas fa-heart"></i>
@@ -646,9 +62,10 @@
                     </div>
                 </div>
             </div>
-            <div class="about-image">
-                <i class="fas fa-clinic-medical"></i>
-            </div>
+<div class="about-image">
+    <img src="image/about.webp" alt="About GracePoint Dental" class="about-photo">
+</div>
+
         </div>
     </section>
 
@@ -729,45 +146,60 @@
     </section>
 
     <!-- Gallery -->
-    <section class="gallery" id="gallery">
-        <h2 class="section-title">Our Clinic</h2>
-        <div class="gallery-grid">
-            <div class="gallery-item">
-                <i class="fas fa-door-open"></i>
-            </div>
-            <div class="gallery-item">
-                <i class="fas fa-chair"></i>
-            </div>
-            <div class="gallery-item">
-                <i class="fas fa-procedures"></i>
-            </div>
-            <div class="gallery-item">
-                <i class="fas fa-building"></i>
-            </div>
-        </div>
-    </section>
+<section class="gallery" id="gallery">
+    <h2 class="section-title">Gallery</h2>
+    <div class="gallery-grid">
 
-    <!-- Testimonials -->
-    <section class="testimonials" id="testimonials">
-        <h2 class="section-title">What Our Patients Say</h2>
-        <div class="testimonials-grid">
-            <div class="testimonial-card">
-                <div class="stars">★★★★★</div>
-                <p>GracePoint Dental Clinic made me feel so comfortable during my treatment. The staff is incredibly friendly and professional. Highly recommend!</p>
-                <div class="testimonial-author">— Anna Reyes</div>
-            </div>
-            <div class="testimonial-card">
-                <div class="stars">★★★★★</div>
-                <p>Best dental clinic in Lapu-Lapu! Modern equipment, clean facility, and the dentist really takes time to explain everything. My whole family goes here now.</p>
-                <div class="testimonial-author">— Mark Fernandez</div>
-            </div>
-            <div class="testimonial-card">
-                <div class="stars">★★★★★</div>
-                <p>I was nervous about my dental implant procedure, but Dr. Grace and her team made it painless and stress-free. Thank you for giving me my smile back!</p>
-                <div class="testimonial-author">— Linda Cruz</div>
+        <div class="gallery-item">
+            <img src="image/1.png" alt="Clinic Photo 1">
+        </div>
+
+        <div class="gallery-item">
+            <img src="image/2.jpg" alt="Clinic Photo 2">
+        </div>
+
+        <div class="gallery-item">
+            <img src="image/3.jpg" alt="Clinic Photo 3">
+        </div>
+
+        <div class="gallery-item">
+            <img src="image/4.jpg" alt="Clinic Photo 4">
+        </div>
+
+    </div>
+</section>
+
+
+<!-- Testimonials -->
+<section class="testimonials" id="testimonials">
+    <h2 class="section-title">What Our Patients Say</h2>
+    <div class="testimonials-grid">
+        <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p>"GracePoint Dental Clinic made me feel so comfortable during my treatment. The staff is incredibly friendly and professional. Highly recommend!"</p>
+            <div class="testimonial-author">
+                <i class="fa-solid fa-circle-user"></i> Anna Reyes
             </div>
         </div>
-    </section>
+
+        <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p>"Best dental clinic in Lapu-Lapu! Modern equipment, clean facility, and the dentist really takes time to explain everything. My whole family goes here now."</p>
+            <div class="testimonial-author">
+                <i class="fa-solid fa-circle-user"></i> Mark Fernandez
+            </div>
+        </div>
+
+        <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p>"I was nervous about my dental implant procedure, but Dr. Grace and her team made it painless and stress-free. Thank you for giving me my smile back!"</p>
+            <div class="testimonial-author">
+                <i class="fa-solid fa-circle-user"></i> Linda Cruz
+            </div>
+        </div>
+    </div>
+</section>
+
 
     <!-- Appointment Section -->
     <section class="appointment" id="appointment">
@@ -787,7 +219,7 @@
 
     <!-- Contact Section -->
     <section id="contact">
-        <h2 class="section-title">Visit Us Today! 🦷</h2>
+        <h2 class="section-title">Visit Us Today!</h2>
         <div class="contact-grid">
             <div class="contact-info">
                 <div class="contact-item">
@@ -820,7 +252,7 @@
                 </div>
             </div>
             <div class="map-container">
-                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3925.3895489662856!2d123.94931731472486!3d10.310635592643858!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x33a99927e03bbd59%3A0x45a34f9bccf6a35c!2sLooc%2C%20Lapu-Lapu%20City%2C%20Cebu!5e0!3m2!1sen!2sph!4v1234567890" allowfullscreen="" loading="lazy"></iframe>
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3925.505459495215!2d123.94111387503517!3d10.30137248981993!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x33a999e9e76553db%3A0x282540fe0055bc79!2sGRACEPOINT%20DENTAL%20CLINIC!5e0!3m2!1sen!2sph!4v1765115434840!5m2!1sen!2sph" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
             </div>
         </div>
     </section>
@@ -829,10 +261,11 @@
     <footer>
         <div class="footer-content">
             <div class="footer-section">
-                <h3><i class="fas fa-tooth"></i> GracePoint Dental Clinic</h3>
+                
+                <h3>GracePoint Dental Clinic</h3>
                 <p>Your trusted partner for exceptional dental care in a comfortable, welcoming environment.</p>
                 <div class="social-links">
-                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://web.facebook.com/gracepointdental/" target="_blank"><i class="fab fa-facebook-f"></i></a>
                     <a href="#"><i class="fab fa-instagram"></i></a>
                     <a href="#"><i class="fab fa-twitter"></i></a>
                 </div>
@@ -843,20 +276,19 @@
                 <ul>
                     <li><a href="#about">About Us</a></li>
                     <li><a href="#services">Services</a></li>
-                    <li><a href="#team">Team</a></li>
                     <li><a href="#contact">Contact</a></li>
                     <li><a href="#appointment">Book Appointment</a></li>
                 </ul>
             </div>
+<div class="footer-section">
+    <h3>Contact Info</h3>
+    <ul class="footer-contact">
+        <li><i class="fa-solid fa-location-dot"></i> Locatha Looc, Lapu-Lapu City, Philippines</li>
+        <li><i class="fa-solid fa-phone"></i> 0945 665 2193</li>
+        <li><i class="fa-solid fa-envelope"></i> info@gracepointdental.com</li>
+    </ul>
+</div>
 
-            <div class="footer-section">
-                <h3>Contact Info</h3>
-                <ul>
-                    <li>📍 Locatha Looc, Lapu-Lapu City, Philippines</li>
-                    <li>📞 0945 665 2193</li>
-                    <li>✉️ info@gracepointdental.com</li>
-                </ul>
-            </div>
         </div>
 
         <div class="footer-bottom">
@@ -864,3 +296,10 @@
         </div>
     </footer>
 </body>
+<script>
+document.addEventListener("contextmenu", e => e.preventDefault());
+document.onkeydown = function(e) {
+  if(e.key === "F12" || e.ctrlKey && e.shiftKey && ["I","C","J"].includes(e.key))
+      return false;
+};
+</script>
